@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DANAD SERVICE - Tez va xavfsiz o'yin to'lovlari</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap');
+        
+        :root {
+            --primary-yellow: #facc15;
+            --accent-purple: #a855f7;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Poppins', system_ui, sans-serif;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .gaming-gradient {
+            background: linear-gradient(135deg, #1e1135 0%, #0f0a1f 100%);
+        }
+
+        .section-header {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .game-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .game-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .topup-card {
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .topup-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.2s ease;
+        }
+        
+        .nav-link.active:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #facc15;
+        }
+
+        .diamond-icon {
+            filter: drop-shadow(0 0 8px rgb(59 130 246 / 0.5));
+        }
+
+        .neon-text {
+            text-shadow: 0 0 10px rgb(168 85 247 / 0.5);
+        }
+
+        .modal {
+            animation: modalPop 0.2s ease forwards;
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .admin-header {
+            background: linear-gradient(to right, #1e1135, #0f0a1f);
+        }
+
+        .status-pending {
+            background-color: #fef08c;
+            color: #854d0e;
+        }
+        
+        .status-completed {
+            background-color: #86efac;
+            color: #166534;
+        }
+
+        .package-price {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .gaming-bg {
+            background-image: 
+                linear-gradient(rgba(15, 10, 31, 0.85), rgba(15, 10, 31, 0.95)),
+                url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill-rule=%22evenodd%22%3E%3Cpath fill=%22%231a1433%22 fill-opacity=%220.15%22 d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-10V8h-2v16h-4v2h4v4h2v-4h4v-2h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 6v-4H4v4H0v2h4v4h2V8h4V6H6z%22/%3E%3C/g%3E%3C/svg%27');
+            background-size: 60px 60px;
+        }
+    </style>
+</head>
+<body class="bg-[#0a0a12] text-white overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="bg-[#11111a] border-b border-white/10 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-4 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-gradient-to-br from-purple-500 to-violet-600 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/30">
+                        <i class="fas fa-gem text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="logo-font text-3xl font-black tracking-tighter bg-gradient-to-r from-yellow-400 to-yellow-500 bg-clip-text text-transparent">DANAD</span>
+                        <span class="logo-font text-3xl font-black tracking-tighter text-white">SERVICE</span>
+                    </div>
+                </div>
+
+                <!-- Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#home" class="nav-link active text-white hover:text-yellow-400 transition-colors px-1">BOSH SAHIFA</a>
+                    <a href="#topup" class="nav-link text-white/90 hover:text-yellow-400 transition-colors px-1">TOP UP</a>
+                    <a href="#games" class="nav-link text-white/90 hover:text-yellow-400 transition-colors px-1">O'YINLAR</a>
+                    <a href="#help" class="nav-link text-white/90 hover:text-yellow-400 transition-colors px-1">YORDAM</a>
+                    <a href="#" class="nav-link text-white/90 hover:text-yellow-400 transition-colors px-1">FAQ</a>
+                    <a href="#" class="nav-link text-white/90 hover:text-yellow-400 transition-colors px-1">KONTAKTLAR</a>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="flex items-center gap-x-3" id="auth-buttons">
+                    <button onclick="showLoginModal()"
+                            class="px-6 py-2.5 text-sm font-semibold rounded-2xl border border-white/20 hover:bg-white/5 transition-all active:scale-[0.985]">
+                        KIRISH
+                    </button>
+                    <button onclick="showRegisterModal()"
+                            class="px-6 py-2.5 text-sm font-semibold bg-yellow-400 hover:bg-yellow-300 transition-all text-black rounded-2xl active:scale-[0.985]">
+                        RO'YXATDAN O'TISH
+                    </button>
+                </div>
+
+                <!-- Logged in state (hidden by default) -->
+                <div class="hidden items-center gap-x-3" id="user-menu">
+                    <div class="flex items-center gap-x-2 bg-white/5 px-4 py-1.5 rounded-2xl border border-white/10">
+                        <div class="w-8 h-8 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-black text-sm"></i>
+                        </div>
+                        <div>
+                            <span id="user-name" class="font-semibold text-sm"></span>
+                        </div>
+                    </div>
+                    <button onclick="logout()" 
+                            class="text-xs px-4 py-2 rounded-2xl border border-white/20 hover:bg-red-500/10 hover:border-red-500/30 text-red-400 transition-colors">
+                        <i class="fas fa-sign-out-alt mr-1.5"></i> Chiqish
+                    </button>
+                </div>
+
+                <!-- Admin Panel Button (always visible) -->
+                <button onclick="showAdminPasswordModal()" 
+                        class="flex items-center gap-x-2 text-xs px-5 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-500 active:bg-purple-700 transition-all font-semibold shadow-lg shadow-purple-500/30 ml-2">
+                    <i class="fas fa-shield-alt mr-1.5"></i>
+                    <span>Admin Panel</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="max-w-screen-2xl mx-auto px-8 pt-8 pb-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Content -->
+            <div class="lg:col-span-7 xl:pr-8">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <div class="px-4 py-1 bg-white/5 border border-white/10 rounded-3xl text-xs tracking-[2px] font-medium flex items-center gap-x-2">
+                        <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                        <span>24/7 ONLINE</span>
+                    </div>
+                </div>
+
+                <h1 class="text-[72px] lg:text-[82px] xl:text-[92px] leading-[0.92] font-black tracking-tighter mb-2">
+                    <span class="bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-400 bg-clip-text text-transparent">DANAD</span><br>
+                    <span class="text-white">SERVICE</span>
+                </h1>
+                
+                <p class="text-2xl text-white/90 max-w-lg mb-8 tracking-tight">
+                    Tez, xavfsiz va ishonchli o'yin valyutasi xizmati
+                </p>
+
+                <!-- Trust Features -->
+                <div class="flex flex-wrap gap-3 mb-9">
+                    <div class="flex items-center gap-x-3 bg-white/5 border border-white/10 px-5 py-3 rounded-3xl">
+                        <i class="fas fa-bolt text-yellow-400 text-xl"></i>
+                        <div class="text-sm">
+                            <div class="font-semibold">Tez yetkazib berish</div>
+                            <div class="text-white/60 text-xs">1-5 daqiqa ichida</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-x-3 bg-white/5 border border-white/10 px-5 py-3 rounded-3xl">
+                        <i class="fas fa-shield-alt text-emerald-400 text-xl"></i>
+                        <div class="text-sm">
+                            <div class="font-semibold">Xavfsiz to'lov</div>
+                            <div class="text-white/60 text-xs">100% himoyalangan</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-x-3 bg-white/5 border border-white/10 px-5 py-3 rounded-3xl">
+                        <i class="fas fa-headset text-sky-400 text-xl"></i>
+                        <div class="text-sm">
+                            <div class="font-semibold">24/7 Yordam</div>
+                            <div class="text-white/60 text-xs">Doim siz bilan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex items-center gap-x-4">
+                    <button onclick="document.getElementById('topup').scrollIntoView({ behavior: 'smooth' })" 
+                            class="flex items-center justify-center gap-x-3 bg-yellow-400 hover:bg-yellow-300 active:bg-yellow-500 transition-all text-black font-bold text-base px-10 h-14 rounded-3xl shadow-lg shadow-yellow-500/30">
+                        <span>TOP UP QILISH</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    
+                    <button onclick="document.getElementById('games').scrollIntoView({ behavior: 'smooth' })" 
+                            class="flex items-center justify-center gap-x-3 border border-white/30 hover:bg-white/5 transition-all font-semibold text-base px-8 h-14 rounded-3xl">
+                        <i class="fas fa-gamepad mr-2"></i>
+                        <span>O'YINLAR</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="lg:col-span-5 relative">
+                <div class="relative rounded-[3rem] overflow-hidden shadow-2xl shadow-black/70 border border-white/10">
+                    <img src="./QSetu.jpg" alt="DANAD SERVICE - Booyah! Character" 
+                         class="w-full h-auto object-cover aspect-[16/10.5] lg:aspect-auto">
+                    
+                    <!-- Overlay badge -->
+                    <div class="absolute top-6 right-6 bg-black/70 backdrop-blur-md border border-white/20 px-5 py-2 rounded-2xl flex items-center gap-x-2 text-sm">
+                        <i class="fas fa-check-circle text-emerald-400"></i>
+                        <span class="font-medium">ISHONCH BIZNING KAFOLATIMIZ</span>
+                    </div>
+                </div>
+                
+                <!-- Floating badge -->
+                <div class="absolute -bottom-4 -left-4 bg-[#11111a] border border-white/10 px-6 py-3 rounded-3xl shadow-xl flex items-center gap-x-3">
+                    <div class="flex -space-x-2">
+                        <div class="w-7 h-7 bg-yellow-400 rounded-full border-2 border-[#11111a]"></div>
+                        <div class="w-7 h-7 bg-purple-500 rounded-full border-2 border-[#11111a]"></div>
+                        <div class="w-7 h-7 bg-sky-400 rounded-full border-2 border-[#11111a]"></div>
+                    </div>
+                    <div class="text-xs">
+                        <span class="font-bold">10,000+</span><br>
+                        <span class="text-white/60">mamnun mijozlar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOP UP SECTION -->
+    <section id="topup" class="max-w-screen-2xl mx-auto px-8 py-10">
+        <div class="flex items-end justify-between mb-6">
+            <div>
+                <div class="flex items-center gap-x-3">
+                    <span class="px-4 py-1 text-xs font-bold tracking-widest bg-yellow-400 text-black rounded-3xl">TOP UP QILING</span>
+                </div>
+                <h2 class="section-header mt-1">Eng arzon va tezkor narxlar</h2>
+            </div>
+            <button onclick="showAllPrices()" 
+                    class="hidden md:flex items-center gap-x-2 text-sm font-semibold px-6 py-3 rounded-2xl border border-white/20 hover:bg-white/5 transition-colors">
+                BARCHA NARXLAR <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+            <!-- Populated dynamically via JS -->
+            <div id="packages-grid" class="contents"></div>
+            
+            <!-- Why Us Sidebar -->
+            <div class="lg:col-span-1 xl:col-span-1 bg-[#11111a] border border-white/10 rounded-3xl p-6 h-fit">
+                <div class="font-bold text-lg mb-5 flex items-center gap-x-2">
+                    <i class="fas fa-question-circle text-purple-400"></i>
+                    <span>NIMA UCHUN BIZ?</span>
+                </div>
+                
+                <div class="space-y-4 text-sm">
+                    <div class="flex gap-x-3">
+                        <i class="fas fa-check-circle text-emerald-400 mt-0.5"></i>
+                        <div>
+                            <div class="font-semibold">Eng arzon narxlar</div>
+                            <div class="text-white/60 text-xs">Bozordagi eng yaxshi takliflar</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-x-3">
+                        <i class="fas fa-check-circle text-emerald-400 mt-0.5"></i>
+                        <div>
+                            <div class="font-semibold">Tez yetkazib berish</div>
+                            <div class="text-white/60 text-xs">1-5 daqiqa ichida hisobingizda</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-x-3">
+                        <i class="fas fa-check-circle text-emerald-400 mt-0.5"></i>
+                        <div>
+                            <div class="font-semibold">Xavfsiz to'lov tizimi</div>
+                            <div class="text-white/60 text-xs">Ma'lumotlaringiz himoyalangan</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-x-3">
+                        <i class="fas fa-check-circle text-emerald-400 mt-0.5"></i>
+                        <div>
+                            <div class="font-semibold">Mamnun mijozlar</div>
+                            <div class="text-white/60 text-xs">1000+ mijoz bizga ishongan</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-5 border-t border-white/10 text-xs text-center text-white/60">
+                    Bizga ishon ing, biz sizni qadrlaymiz!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GAMES SECTION -->
+    <section id="games" class="max-w-screen-2xl mx-auto px-8 py-8">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="section-header">O'YINLAR</h2>
+            <button onclick="showAllGames()" class="text-sm flex items-center gap-x-2 text-yellow-400 hover:text-yellow-300 font-semibold">
+                BARCHA O'YINLAR <i class="fas fa-chevron-right ml-1 text-xs"></i>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- Free Fire -->
+            <div onclick="selectGame('Free Fire')" class="game-card bg-[#11111a] border border-white/10 rounded-3xl overflow-hidden cursor-pointer group">
+                <div class="h-40 relative bg-gradient-to-br from-orange-600 to-red-700 flex items-center justify-center">
+                    <div class="text-center">
+                        <i class="fas fa-fire text-white text-6xl mb-1 opacity-90 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-black text-3xl tracking-tighter text-white">FREE FIRE</div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-black/60 text-[10px] px-3 py-1 rounded-2xl font-bold">MOST POPULAR</div>
+                </div>
+                <div class="p-5 flex justify-between items-center">
+                    <div>
+                        <div class="font-bold">Free Fire</div>
+                        <div class="text-xs text-white/60">Garena Free Fire</div>
+                    </div>
+                    <button class="text-xs px-4 py-1.5 bg-white/10 hover:bg-yellow-400 hover:text-black transition-colors rounded-2xl font-semibold">TOP UP</button>
+                </div>
+            </div>
+
+            <!-- PUBG Mobile -->
+            <div onclick="selectGame('PUBG Mobile')" class="game-card bg-[#11111a] border border-white/10 rounded-3xl overflow-hidden cursor-pointer group">
+                <div class="h-40 relative bg-gradient-to-br from-emerald-800 to-teal-900 flex items-center justify-center">
+                    <div class="text-center">
+                        <i class="fas fa-gun text-white text-6xl mb-1 opacity-90 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-black text-3xl tracking-tighter text-white">PUBG</div>
+                        <div class="text-xs -mt-1 text-white/90">MOBILE</div>
+                    </div>
+                </div>
+                <div class="p-5 flex justify-between items-center">
+                    <div>
+                        <div class="font-bold">PUBG Mobile</div>
+                        <div class="text-xs text-white/60">Battlegrounds</div>
+                    </div>
+                    <button class="text-xs px-4 py-1.5 bg-white/10 hover:bg-yellow-400 hover:text-black transition-colors rounded-2xl font-semibold">TOP UP</button>
+                </div>
+            </div>
+
+            <!-- Mobile Legends -->
+            <div onclick="selectGame('Mobile Legends')" class="game-card bg-[#11111a] border border-white/10 rounded-3xl overflow-hidden cursor-pointer group">
+                <div class="h-40 relative bg-gradient-to-br from-purple-700 to-violet-800 flex items-center justify-center">
+                    <div class="text-center">
+                        <i class="fas fa-magic text-white text-6xl mb-1 opacity-90 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-black text-3xl tracking-tighter text-white">MOBILE</div>
+                        <div class="text-xs -mt-1 text-white/90">LEGENDS</div>
+                    </div>
+                </div>
+                <div class="p-5 flex justify-between items-center">
+                    <div>
+                        <div class="font-bold">Mobile Legends</div>
+                        <div class="text-xs text-white/60">Bang Bang</div>
+                    </div>
+                    <button class="text-xs px-4 py-1.5 bg-white/10 hover:bg-yellow-400 hover:text-black transition-colors rounded-2xl font-semibold">TOP UP</button>
+                </div>
+            </div>
+
+            <!-- Brawl Stars -->
+            <div onclick="selectGame('Brawl Stars')" class="game-card bg-[#11111a] border border-white/10 rounded-3xl overflow-hidden cursor-pointer group">
+                <div class="h-40 relative bg-gradient-to-br from-yellow-600 to-amber-700 flex items-center justify-center">
+                    <div class="text-center">
+                        <i class="fas fa-bomb text-white text-6xl mb-1 opacity-90 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-black text-3xl tracking-tighter text-white">BRAWL</div>
+                        <div class="text-xs -mt-1 text-white/90">STARS</div>
+                    </div>
+                </div>
+                <div class="p-5 flex justify-between items-center">
+                    <div>
+                        <div class="font-bold">Brawl Stars</div>
+                        <div class="text-xs text-white/60">Supercell</div>
+                    </div>
+                    <button class="text-xs px-4 py-1.5 bg-white/10 hover:bg-yellow-400 hover:text-black transition-colors rounded-2xl font-semibold">TOP UP</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAYMENT METHODS -->
+    <section class="max-w-screen-2xl mx-auto px-8 py-8">
+        <div class="bg-[#11111a] border border-white/10 rounded-3xl p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-y-6">
+                <div>
+                    <h3 class="font-bold text-xl">TO'LOV USULLARI</h3>
+                    <p class="text-white/60 text-sm mt-1">Qulay va xavfsiz to'lov usullari</p>
+                </div>
+                
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-3">
+                    <div class="px-5 py-2.5 bg-emerald-600/90 text-white text-xs font-bold tracking-wider rounded-2xl flex items-center gap-x-2">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>CLICK</span>
+                    </div>
+                    <div class="px-5 py-2.5 bg-sky-600/90 text-white text-xs font-bold tracking-wider rounded-2xl flex items-center gap-x-2">
+                        <span>Payme</span>
+                    </div>
+                    <div class="px-5 py-2.5 bg-white/10 text-white text-xs font-bold tracking-wider rounded-2xl flex items-center gap-x-2 border border-white/20">
+                        <span>UZCARD</span>
+                    </div>
+                    <div class="px-5 py-2.5 bg-white/10 text-white text-xs font-bold tracking-wider rounded-2xl flex items-center gap-x-2 border border-white/20">
+                        <i class="fab fa-cc-visa text-lg"></i>
+                        <span>VISA</span>
+                    </div>
+                    <div class="px-5 py-2.5 bg-white/10 text-white text-xs font-bold tracking-wider rounded-2xl flex items-center gap-x-2 border border-white/20">
+                        <i class="fab fa-cc-mastercard text-lg"></i>
+                        <span>Mastercard</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-[#0a0a12]">
+        <div class="max-w-screen-2xl mx-auto px-8 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-y-4 text-sm">
+                <div class="flex items-center gap-x-3">
+                    <div class="flex items-center gap-x-2">
+                        <i class="fas fa-gem text-purple-400"></i>
+                        <span class="font-bold">DANAD SERVICE</span>
+                    </div>
+                    <span class="text-white/40">© 2024 Danad Service. Barcha huquqlar himoyalangan.</span>
+                </div>
+                
+                <div class="flex items-center gap-x-6 text-sm">
+                    <a href="https://t.me/Aziz_Ravshanoff" target="_blank" class="flex items-center gap-x-2 text-white/70 hover:text-white transition-colors">
+                        <i class="fab fa-telegram"></i>
+                        <span>@Aziz_Ravshanoff</span>
+                    </a>
+                    <button onclick="showAboutModal()" class="text-white/70 hover:text-white transition-colors">
+                        Biz haqimizda
+                    </button>
+                    <div class="flex items-center gap-x-2 text-emerald-400">
+                        <i class="fas fa-circle text-xs"></i>
+                        <span class="font-medium">24/7 Online</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOP-UP MODAL -->
+    <div id="topup-modal" onclick="if (event.target.id === 'topup-modal') hideTopupModal()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-[#11111a] border border-white/10 rounded-3xl w-full max-w-md overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 pt-6 pb-4 flex items-center justify-between border-b border-white/10">
+                <div>
+                    <span class="font-bold text-xl">Top-up qilish</span>
+                </div>
+                <button onclick="hideTopupModal()" class="text-white/60 hover:text-white w-9 h-9 flex items-center justify-center">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-6">
+                <!-- Selected Package Info -->
+                <div id="modal-package-info" class="bg-white/5 border border-white/10 rounded-2xl p-4 mb-5 flex items-center gap-x-4">
+                    <!-- JS injected -->
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Game Selection -->
+                    <div>
+                        <label class="text-xs font-semibold tracking-wider text-white/70 block mb-1.5">O'YIN</label>
+                        <select id="modal-game-select" class="w-full bg-[#1a1a24] border border-white/20 focus:border-yellow-400 transition-colors text-white rounded-2xl px-4 py-3 text-sm outline-none">
+                            <option value="Free Fire">Free Fire</option>
+                            <option value="PUBG Mobile">PUBG Mobile</option>
+                            <option value="Mobile Legends">Mobile Legends</option>
+                            <option value="Brawl Stars">Brawl Stars</option>
+                            <option value="Boshqa">Boshqa o'yin</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Player ID -->
+                    <div>
+                        <label class="text-xs font-semibold tracking-wider text-white/70 block mb-1.5">O'YINCHI ID yoki TELEFON RAQAMI</label>
+                        <input id="modal-player-id" type="text" placeholder="Masalan: 123456789 yoki +998901234567" 
+                               class="w-full bg-[#1a1a24] border border-white/20 focus:border-yellow-400 transition-colors text-white rounded-2xl px-4 py-3 text-sm outline-none placeholder:text-white/40">
+                    </div>
+                    
+                    <!-- Note -->
+                    <div class="text-[10px] text-white/50 px-1">
+                        To'lovdan so'ng almazlar avtomatik ravishda hisobingizga tushadi. Agar muammo yuzaga kelsa, 24/7 yordam xizmatiga murojaat qiling.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="px-6 py-5 bg-black/40 flex gap-x-3">
+                <button onclick="hideTopupModal()" 
+                        class="flex-1 py-3.5 text-sm font-semibold border border-white/20 rounded-2xl hover:bg-white/5 transition-colors">
+                    Bekor qilish
+                </button>
+                <button onclick="confirmTopup()" 
+                        class="flex-1 py-3.5 text-sm font-bold bg-yellow-400 hover:bg-yellow-300 active:bg-yellow-500 transition-all text-black rounded-2xl">
+                    TO'LOVNI TASDIQLASH
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div id="success-modal" onclick="if (event.target.id === 'success-modal') hideSuccessModal()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-[#11111a] border border-emerald-400/30 rounded-3xl w-full max-w-sm text-center p-8">
+            <div class="mx-auto w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center mb-5">
+                <i class="fas fa-check-circle text-emerald-400 text-5xl"></i>
+            </div>
+            <h3 class="font-bold text-2xl mb-1">Muvaffaqiyatli!</h3>
+            <p class="text-white/70 mb-6">To'lov qabul qilindi. Almazlar 1-5 daqiqa ichida hisobingizga tushadi.</p>
+            
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 mb-6 text-left text-sm">
+                <div class="flex justify-between text-xs mb-1 text-white/60">
+                    <span>Buyurtma raqami</span>
+                </div>
+                <div id="success-order-id" class="font-mono font-bold text-lg tracking-wider"></div>
+            </div>
+            
+            <button onclick="hideSuccessModal()" 
+                    class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 transition-colors font-semibold rounded-2xl">
+                Yopish
+            </button>
+        </div>
+    </div>
+
+    <!-- PAYMENT CARD MODAL (Uzcard) -->
+    <div id="payment-card-modal" onclick="if (event.target.id === 'payment-card-modal') hidePaymentCardModal()" class="hidden fixed inset-0 bg-black/90 backdrop-blur-md z-[250] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-gradient-to-br from-[#1a1433] to-[#0f0a1f] border border-white/10 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl">
+            
+            <!-- Free Fire style header -->
+            <div class="relative h-28 bg-gradient-to-r from-orange-600 via-red-600 to-orange-700 flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(#ffffff10_1px,transparent_1px)] bg-[length:4px_4px]"></div>
+                <div class="text-center z-10">
+                    <div class="flex items-center justify-center gap-x-3">
+                        <i class="fas fa-fire text-white text-4xl"></i>
+                        <div>
+                            <div class="font-black text-3xl tracking-tighter text-white">FREE FIRE</div>
+                            <div class="text-xs text-white/90 -mt-1">TOP UP</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <div class="text-center mb-5">
+                    <div class="text-sm text-white/60">To'lov kartasi</div>
+                    <div class="font-bold text-xl mt-1">Uzcard</div>
+                </div>
+                
+                <!-- Card -->
+                <div class="bg-gradient-to-br from-[#1e2a4a] via-[#0f1a33] to-[#1e2a4a] border border-white/20 rounded-2xl p-5 mb-5 relative overflow-hidden shadow-inner">
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <div class="text-[10px] text-white/60 tracking-[2px]">UZCARD</div>
+                            <div class="font-mono text-2xl font-bold tracking-[3px] mt-1 text-white">9860 1701 3016 2846</div>
+                        </div>
+                        <i class="fas fa-credit-card text-3xl text-white/70"></i>
+                    </div>
+                    
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <div class="text-[10px] text-white/60">KARTA EGASI</div>
+                            <div class="font-semibold text-sm">Azizjon Ravshanov</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[10px] text-white/60">AMAL QILISH MUDDATI</div>
+                            <div class="font-mono text-sm">12/28</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chip -->
+                    <div class="absolute top-5 right-5 w-8 h-6 bg-gradient-to-br from-yellow-300 to-yellow-500 rounded-sm opacity-80"></div>
+                </div>
+                
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 mb-5 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-white/70">To'lov summasi</span>
+                        <span id="card-amount" class="font-bold text-yellow-400"></span>
+                    </div>
+                    <div class="flex justify-between mt-1 text-xs">
+                        <span class="text-white/60">Buyurtma</span>
+                        <span id="card-order-id" class="font-mono text-white/80"></span>
+                    </div>
+                </div>
+                
+                <div class="text-xs text-center text-white/50 mb-4">
+                    Bu karta orqali to'lov amalga oshiriladi. Davom etish uchun "To'lovni tasdiqlash" tugmasini bosing.
+                </div>
+            </div>
+            
+            <div class="px-6 pb-6 flex gap-x-3">
+                <button onclick="hidePaymentCardModal()" 
+                        class="flex-1 py-3.5 text-sm font-semibold border border-white/20 rounded-2xl hover:bg-white/5 transition-colors">
+                    Bekor qilish
+                </button>
+                <button onclick="confirmCardPayment()" 
+                        class="flex-1 py-3.5 text-sm font-bold bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl transition-all flex items-center justify-center gap-x-2">
+                    <i class="fas fa-check"></i>
+                    <span>TO'LOVNI TASDIQLASH</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECEIPT / CHEK MODAL -->
+    <div id="receipt-modal" onclick="if (event.target.id === 'receipt-modal') hideReceiptModal()" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm z-[250] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-white text-black rounded-3xl w-full max-w-md overflow-hidden shadow-2xl border border-white/20" id="receipt-content">
+            
+            <!-- Receipt Header -->
+            <div class="bg-gradient-to-r from-orange-600 to-red-600 px-6 py-5 text-white">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-x-3">
+                        <i class="fas fa-fire text-3xl"></i>
+                        <div>
+                            <div class="font-black text-2xl tracking-tighter">DANAD SERVICE</div>
+                            <div class="text-xs opacity-90">Free Fire Top-up Cheki</div>
+                        </div>
+                    </div>
+                    <div class="text-right text-xs">
+                        <div class="font-mono">№ <span id="receipt-order-id"></span></div>
+                        <div id="receipt-date" class="opacity-80"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6 text-sm">
+                <div class="grid grid-cols-2 gap-y-3 text-sm">
+                    <div class="text-gray-500">Foydalanuvchi</div>
+                    <div id="receipt-user" class="font-semibold text-right"></div>
+                    
+                    <div class="text-gray-500">O'yin</div>
+                    <div id="receipt-game" class="font-semibold text-right"></div>
+                    
+                    <div class="text-gray-500">O'yinchi ID</div>
+                    <div id="receipt-player-id" class="font-mono font-semibold text-right"></div>
+                    
+                    <div class="text-gray-500">Paket</div>
+                    <div id="receipt-package" class="font-semibold text-right"></div>
+                    
+                    <div class="text-gray-500 pt-2 border-t">To'lov summasi</div>
+                    <div id="receipt-amount" class="font-black text-xl text-orange-600 text-right pt-2 border-t"></div>
+                </div>
+                
+                <div class="mt-6 pt-4 border-t flex items-center justify-center gap-x-2 text-emerald-600">
+                    <i class="fas fa-check-circle text-xl"></i>
+                    <span class="font-bold text-sm">TO'LOV MU VAFFAQIYATLI AMALGA OSHIRILDI</span>
+                </div>
+                
+                <div class="text-center text-xs text-gray-400 mt-4">
+                    Almazlar 1-5 daqiqa ichida hisobingizga tushadi
+                </div>
+
+                <!-- Paynet Receipt Image (if uploaded) -->
+                <div id="receipt-paynet-section" class="hidden mt-5 pt-4 border-t">
+                    <div class="text-xs font-semibold text-gray-500 mb-2 flex items-center gap-x-2">
+                        <i class="fas fa-receipt"></i>
+                        <span>PAYNET CHEKI</span>
+                    </div>
+                    <div id="receipt-paynet-image-container" class="rounded-2xl overflow-hidden border border-gray-200">
+                        <img id="receipt-paynet-image" class="w-full max-h-64 object-contain bg-white">
+                    </div>
+                    <div id="receipt-paynet-info" class="mt-2 text-xs text-gray-600"></div>
+                </div>
+            </div>
+            
+            <div class="px-6 pb-6 flex gap-x-3 bg-gray-50">
+                <button onclick="downloadReceipt()" 
+                        class="flex-1 py-3 text-sm font-bold bg-black text-white rounded-2xl flex items-center justify-center gap-x-2 hover:bg-gray-900 transition-colors">
+                    <i class="fas fa-download"></i>
+                    <span>Chekni yuklab olish</span>
+                </button>
+                <button onclick="hideReceiptModal()" 
+                        class="flex-1 py-3 text-sm font-semibold border border-gray-300 rounded-2xl hover:bg-gray-100 transition-colors">
+                    Yopish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYNET RECEIPT UPLOAD MODAL -->
+    <div id="paynet-receipt-modal" onclick="if (event.target.id === 'paynet-receipt-modal') hidePaynetModal()" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm z-[250] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-[#11111a] border border-white/10 rounded-3xl w-full max-w-md overflow-hidden">
+            
+            <div class="px-6 pt-6 pb-4 border-b border-white/10">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-10 h-10 bg-emerald-600/20 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-receipt text-emerald-400 text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-xl">Paynet chekini tasdiqlang</div>
+                        <div class="text-xs text-white/60">To'lovni yakunlash uchun Paynet chekini yuklang</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6 space-y-5">
+                <!-- Order info -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-white/70">Buyurtma</span>
+                        <span id="paynet-order-id" class="font-mono font-bold"></span>
+                    </div>
+                    <div class="flex justify-between mt-1">
+                        <span class="text-white/70">Summa</span>
+                        <span id="paynet-amount" class="font-bold text-yellow-400"></span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs font-semibold text-white/70 block mb-1.5">PAYNET CHEK RAQAMI</label>
+                    <input id="paynet-receipt-number" type="text" placeholder="Masalan: PN-78429103" 
+                           class="w-full bg-[#1a1a24] border border-white/20 focus:border-emerald-500 px-4 py-3 rounded-2xl text-sm">
+                </div>
+
+                <div>
+                    <label class="text-xs font-semibold text-white/70 block mb-1.5">PAYNET CHEKI RASMI (ixtiyoriy)</label>
+                    <div class="border border-dashed border-white/30 rounded-2xl p-4 text-center hover:border-emerald-500/50 transition-colors">
+                        <input type="file" id="paynet-receipt-image" accept="image/*" class="hidden" onchange="previewPaynetImage(this)">
+                        <button onclick="document.getElementById('paynet-receipt-image').click()" 
+                                class="text-sm px-5 py-2 bg-white/10 hover:bg-white/20 rounded-2xl flex items-center gap-x-2 mx-auto">
+                            <i class="fas fa-upload"></i>
+                            <span>Rasm yuklash</span>
+                        </button>
+                        <div id="paynet-image-preview" class="mt-3 hidden">
+                            <img id="paynet-preview-img" class="max-h-32 mx-auto rounded-xl border border-white/20">
+                            <button onclick="removePaynetImagePreview()" class="text-xs text-red-400 mt-1">Olib tashlash</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs font-semibold text-white/70 block mb-1.5">IZOH (ixtiyoriy)</label>
+                    <textarea id="paynet-note" rows="2" placeholder="Qo‘shimcha ma’lumot..." 
+                              class="w-full bg-[#1a1a24] border border-white/20 focus:border-emerald-500 px-4 py-3 rounded-2xl text-sm resize-y"></textarea>
+                </div>
+            </div>
+            
+            <div class="px-6 py-5 bg-black/40 flex gap-x-3">
+                <button onclick="hidePaynetModal()" 
+                        class="flex-1 py-3.5 text-sm font-semibold border border-white/20 rounded-2xl hover:bg-white/5 transition-colors">
+                    Keyinroq
+                </button>
+                <button id="paynet-submit-btn" onclick="submitPaynetReceipt()" disabled
+                        class="flex-1 py-3.5 text-sm font-bold bg-emerald-500 hover:bg-emerald-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-2xl transition-all">
+                    CHEKNI TASDIQLASH VA YAKUNLASH
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BIZ HAQIMIZDA MODAL -->
+    <div id="about-modal" onclick="if (event.target.id === 'about-modal') hideAboutModal()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[200] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-[#11111a] border border-white/10 rounded-3xl w-full max-w-lg p-8">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold">Biz haqimizda</h2>
+                    <p class="text-white/60 text-sm">DANAD SERVICE — O'zbekistondagi eng ishonchli o'yin valyutasi to'lov xizmati</p>
+                </div>
+                <button onclick="hideAboutModal()" class="text-white/50 hover:text-white text-2xl leading-none">×</button>
+            </div>
+            
+            <div class="space-y-4 text-sm text-white/80">
+                <p>
+                    <strong>DANAD SERVICE</strong> — 2024 yildan beri faoliyat yuritayotgan professional to'lov xizmati. 
+                    Biz Free Fire, PUBG Mobile, Mobile Legends va Brawl Stars o'yinlari uchun tez va xavfsiz almaz (valyuta) yetkazib beramiz.
+                </p>
+                <div>
+                    <strong>Bizning afzalliklarimiz:</strong>
+                    <ul class="list-disc pl-5 mt-2 space-y-1 text-white/70">
+                        <li>1-5 daqiqada tez yetkazib berish</li>
+                        <li>100% xavfsiz to'lov tizimi</li>
+                        <li>Eng arzon narxlar bozorda</li>
+                        <li>24/7 professional yordam</li>
+                        <li>10 000+ mamnun mijozlar</li>
+                    </ul>
+                </div>
+                <p>
+                    Biz har bir mijozimizni qadrlaymiz va eng yuqori sifatli xizmat ko'rsatishga intilamiz.
+                </p>
+            </div>
+            
+            <div class="mt-6 pt-6 border-t border-white/10 flex justify-end">
+                <button onclick="hideAboutModal()" 
+                        class="px-6 py-2.5 bg-yellow-400 hover:bg-yellow-300 text-black font-semibold rounded-2xl text-sm">
+                    Yopish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div id="login-modal" onclick="if (event.target.id === 'login-modal') hideLoginModal()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-[#11111a] border border-white/10 rounded-3xl w-full max-w-sm overflow-hidden">
+            <div class="px-6 pt-6 pb-2">
+                <div class="text-center">
+                    <span class="font-bold text-lg">Foydalanuvchi sifatida kirish</span>
+                </div>
+            </div>
+            
+            <!-- User Login -->
+            <div id="login-user-form" class="p-6">
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-xs font-semibold text-white/70">FOYDALANUVCHI NOMI</label>
+                        <input id="login-username" type="text" value="player123" 
+                               class="mt-1 w-full bg-[#1a1a24] border border-white/20 px-4 py-3 rounded-2xl text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-semibold text-white/70">PAROL</label>
+                        <input id="login-password" type="password" value="demo123" 
+                               class="mt-1 w-full bg-[#1a1a24] border border-white/20 px-4 py-3 rounded-2xl text-sm">
+                    </div>
+                </div>
+                
+                <button onclick="performLogin()" 
+                        class="mt-6 w-full py-3.5 bg-yellow-400 hover:bg-yellow-300 font-bold text-black rounded-2xl transition-all">
+                    KIRISH
+                </button>
+                
+                <div class="text-center mt-4 text-xs text-white/60">
+                    Hisobingiz yo'qmi? 
+                    <span onclick="hideLoginModal(); showRegisterModal()" class="text-yellow-400 cursor-pointer hover:underline">Ro'yxatdan o'ting</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div id="register-modal" onclick="if (event.target.id === 'register-modal') hideRegisterModal()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-[#11111a] border border-white/10 rounded-3xl w-full max-w-sm p-6">
+            <div class="flex justify-between items-center mb-5">
+                <span class="font-bold text-xl">Ro'yxatdan o'tish</span>
+                <button onclick="hideRegisterModal()" class="text-white/50 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs font-semibold text-white/70">ISMI VA FAMILYASI</label>
+                    <input id="reg-name" type="text" value="Aziz Karimov" class="mt-1 w-full bg-[#1a1a24] border border-white/20 px-4 py-3 rounded-2xl text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-white/70">FOYDALANUVCHI NOMI</label>
+                    <input id="reg-username" type="text" value="aziz_pro" class="mt-1 w-full bg-[#1a1a24] border border-white/20 px-4 py-3 rounded-2xl text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-white/70">PAROL</label>
+                    <input id="reg-password" type="password" value="demo123" class="mt-1 w-full bg-[#1a1a24] border border-white/20 px-4 py-3 rounded-2xl text-sm">
+                </div>
+            </div>
+            
+            <button onclick="performRegister()" 
+                    class="mt-6 w-full py-3.5 bg-yellow-400 hover:bg-yellow-300 font-bold text-black rounded-2xl">
+                RO'YXATDAN O'TISH
+            </button>
+            
+            <div class="text-xs text-center mt-4 text-white/60">
+                Allaqachon hisobingiz bormi? <span onclick="hideRegisterModal(); showLoginModal()" class="text-yellow-400 cursor-pointer">Kirish</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN PASSWORD MODAL -->
+    <div id="admin-password-modal" onclick="if (event.target.id === 'admin-password-modal') hideAdminPasswordModal()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[150] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-[#11111a] border border-purple-500/30 rounded-3xl w-full max-w-xs p-6">
+            <div class="text-center mb-5">
+                <div class="mx-auto w-14 h-14 bg-purple-600/20 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fas fa-lock text-purple-400 text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-xl">Admin Panel</h3>
+                <p class="text-white/60 text-sm mt-1">Parolni kiriting</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <input id="admin-pass-input" type="password" placeholder="Parol (admin123)" 
+                           class="w-full bg-[#1a1a24] border border-white/20 focus:border-purple-500 px-4 py-3.5 rounded-2xl text-sm text-center tracking-widest">
+                </div>
+            </div>
+            
+            <div class="flex gap-x-3 mt-6">
+                <button onclick="hideAdminPasswordModal()" 
+                        class="flex-1 py-3 text-sm font-semibold border border-white/20 rounded-2xl hover:bg-white/5 transition-colors">
+                    Bekor qilish
+                </button>
+                <button onclick="verifyAdminPassword()" 
+                        class="flex-1 py-3 text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white rounded-2xl transition-all">
+                    Kirish
+                </button>
+            </div>
+            
+            <div class="text-[10px] text-center mt-4 text-white/40">Demo parol: admin123</div>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="admin-panel" class="hidden fixed inset-0 bg-[#0a0a12] z-[200] overflow-auto">
+        <div class="max-w-screen-2xl mx-auto">
+            <!-- Admin Header -->
+            <div class="admin-header border-b border-white/10 px-8 py-5 flex items-center justify-between sticky top-0 z-10">
+                <div class="flex items-center gap-x-4">
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-10 h-10 bg-purple-600 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-white"></i>
+                        </div>
+                        <div>
+                            <span class="font-black text-2xl tracking-tighter">DANAD</span>
+                            <span class="font-black text-2xl tracking-tighter text-purple-400">ADMIN</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-x-4">
+                    <div class="text-sm text-white/70">Xush kelibsiz, <span class="font-semibold text-white">Admin</span></div>
+                    <button onclick="hideAdminPanel()" 
+                            class="px-5 py-2 text-sm flex items-center gap-x-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl transition-colors">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Saytga qaytish</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-8">
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-[#11111a] border border-white/10 rounded-3xl p-5">
+                        <div class="text-xs text-white/60">JAMI FOYDALANUVCHILAR</div>
+                        <div id="stat-users" class="text-4xl font-black mt-1">12,847</div>
+                        <div class="text-emerald-400 text-xs mt-3 flex items-center"><i class="fas fa-arrow-trend-up mr-1"></i> +184 bugun</div>
+                    </div>
+                    <div class="bg-[#11111a] border border-white/10 rounded-3xl p-5">
+                        <div class="text-xs text-white/60">BUGUNGI TO'LOVLAR</div>
+                        <div id="stat-today" class="text-4xl font-black mt-1">312</div>
+                        <div class="text-emerald-400 text-xs mt-3 flex items-center"><i class="fas fa-arrow-trend-up mr-1"></i> +47 kechadan</div>
+                    </div>
+                    <div class="bg-[#11111a] border border-white/10 rounded-3xl p-5">
+                        <div class="text-xs text-white/60">JAMI DAROMAD</div>
+                        <div id="stat-revenue" class="text-4xl font-black mt-1">142.8M</div>
+                        <div class="text-xs mt-1 text-white/70">so'm</div>
+                    </div>
+                    <div class="bg-[#11111a] border border-white/10 rounded-3xl p-5">
+                        <div class="text-xs text-white/60">FAOL BUYURTMALAR</div>
+                        <div id="stat-active" class="text-4xl font-black mt-1">18</div>
+                        <div class="text-yellow-400 text-xs mt-3">Kutilmoqda</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                    <!-- Orders Table -->
+                    <div class="xl:col-span-8 bg-[#11111a] border border-white/10 rounded-3xl p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="font-bold">So'nggi buyurtmalar</div>
+                            <button onclick="refreshOrdersTable()" class="text-xs px-3 py-1 bg-white/5 hover:bg-white/10 rounded-xl flex items-center gap-x-1">
+                                <i class="fas fa-sync-alt"></i> <span>Yangilash</span>
+                            </button>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="text-left border-b border-white/10 text-white/60">
+                                        <th class="pb-3 font-normal pr-4">ID</th>
+                                        <th class="pb-3 font-normal">Foydalanuvchi</th>
+                                        <th class="pb-3 font-normal">Paket</th>
+                                        <th class="pb-3 font-normal">O'yin</th>
+                                        <th class="pb-3 font-normal">ID / Tel</th>
+                                        <th class="pb-3 font-normal">Holat</th>
+                                        <th class="pb-3 font-normal text-right">Amal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-table-body" class="divide-y divide-white/10 text-sm">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Quick Manage Packages -->
+                    <div class="xl:col-span-4 bg-[#11111a] border border-white/10 rounded-3xl p-6">
+                        <div class="font-bold mb-4">Paketlarni boshqarish</div>
+                        
+                        <div id="admin-packages-list" class="space-y-3 text-sm">
+                            <!-- Populated dynamically -->
+                        </div>
+                        
+                        <button onclick="resetPackagesToDefault()" 
+                                class="mt-4 w-full text-xs py-2.5 border border-white/20 hover:bg-white/5 rounded-2xl transition-colors">
+                            Standart narxlarga qaytarish
+                        </button>
+
+                        <!-- Admin Password Change -->
+                        <div class="mt-6 pt-5 border-t border-white/10">
+                            <div class="font-bold mb-3 text-sm">Admin parolini o'zgartirish</div>
+                            <div class="space-y-2 text-xs">
+                                <input id="new-admin-pass" type="password" placeholder="Yangi parol" 
+                                       class="w-full bg-[#1a1a24] border border-white/20 px-3 py-2 rounded-xl text-sm">
+                                <button onclick="changeAdminPassword()" 
+                                        class="w-full py-2 bg-purple-600 hover:bg-purple-500 text-xs font-semibold rounded-xl transition-colors">
+                                    Parolni saqlash
+                                </button>
+                            </div>
+                            <div class="text-[10px] text-white/40 mt-1">Joriy parol: admin123 (demo)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent-yellow', '#facc15');
+            
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            'gaming': ['Poppins', 'system-ui', 'sans-serif']
+                        }
+                    }
+                }
+            };
+        }
+
+        // Data
+        let packages = [
+            { id: 1, amount: 100, price: 12000, popular: false },
+            { id: 2, amount: 310, price: 33000, popular: false },
+            { id: 3, amount: 520, price: 56000, popular: true },
+            { id: 4, amount: 1060, price: 109000, popular: false },
+            { id: 5, amount: 2180, price: 208000, popular: false }
+        ];
+
+        let orders = [];
+        let currentUser = null;
+        let currentTopupPackage = null;
+
+        // Load from localStorage
+        function loadData() {
+            const savedPackages = localStorage.getItem('danad_packages');
+            if (savedPackages) packages = JSON.parse(savedPackages);
+
+            const savedOrders = localStorage.getItem('danad_orders');
+            if (savedOrders) orders = JSON.parse(savedOrders);
+
+            const savedUser = localStorage.getItem('danad_current_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUserUI();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('danad_packages', JSON.stringify(packages));
+            localStorage.setItem('danad_orders', JSON.stringify(orders));
+            if (currentUser) {
+                localStorage.setItem('danad_current_user', JSON.stringify(currentUser));
+            } else {
+                localStorage.removeItem('danad_current_user');
+            }
+        }
+
+        // Render packages
+        function renderPackages() {
+            const container = document.getElementById('packages-grid');
+            container.innerHTML = '';
+
+            packages.forEach(pkg => {
+                const cardHTML = `
+                    <div class="topup-card bg-[#11111a] border border-white/10 rounded-3xl p-5 flex flex-col relative overflow-hidden group">
+                        ${pkg.popular ? `
+                        <div class="absolute -top-1 -right-1 bg-purple-600 text-[10px] font-black px-4 py-0.5 tracking-[1px] rounded-bl-3xl rounded-tr-3xl">ENG POPULYAR</div>` : ''}
+                        
+                        <div class="flex justify-center mb-3">
+                            <div class="relative">
+                                <i class="fas fa-gem text-blue-400 text-5xl diamond-icon"></i>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="font-black text-xs text-blue-300 tracking-tighter">${pkg.amount}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mb-1">
+                            <span class="font-black text-4xl">${pkg.amount}</span>
+                            <span class="font-semibold text-sm text-white/80">Almaz</span>
+                        </div>
+                        
+                        <div class="text-center mb-4">
+                            <span class="package-price font-mono text-2xl font-bold text-yellow-400">${pkg.price.toLocaleString('uz-UZ')}</span>
+                            <span class="text-xs text-white/70 ml-0.5">so'm</span>
+                        </div>
+                        
+                        <button onclick="startTopup(${pkg.id})" 
+                                class="mt-auto w-full py-3 text-sm font-bold bg-yellow-400 hover:bg-yellow-300 active:bg-yellow-500 transition-all text-black rounded-2xl flex items-center justify-center gap-x-2 group-hover:shadow-lg group-hover:shadow-yellow-500/30">
+                            <span>TOP UP</span>
+                        </button>
+                    </div>
+                `;
+                container.innerHTML += cardHTML;
+            });
+        }
+
+        // Update admin packages list
+        function renderAdminPackages() {
+            const container = document.getElementById('admin-packages-list');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            packages.forEach((pkg, index) => {
+                const div = document.createElement('div');
+                div.className = `flex items-center justify-between bg-white/5 px-4 py-3 rounded-2xl text-sm ${pkg.popular ? 'border border-purple-500/40' : ''}`;
+                
+                div.innerHTML = `
+                    <div class="flex items-center gap-x-3">
+                        <i class="fas fa-gem text-blue-400"></i>
+                        <div>
+                            <span class="font-bold">${pkg.amount} Almaz</span>
+                            <span class="block text-[10px] text-white/60">${pkg.price.toLocaleString()} so'm</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-x-1">
+                        <button onclick="editPackagePrice(${index})" class="px-3 py-1 text-xs bg-white/10 hover:bg-white/20 rounded-xl transition-colors">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="togglePopular(${index})" class="px-3 py-1 text-xs ${pkg.popular ? 'bg-purple-600 text-white' : 'bg-white/10 hover:bg-white/20'} rounded-xl transition-colors">
+                            ${pkg.popular ? 'POP' : 'Oddiy'}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function editPackagePrice(index) {
+            const pkg = packages[index];
+            const newPrice = prompt(`Yangi narxni kiriting (${pkg.amount} Almaz):`, pkg.price);
+            if (newPrice && !isNaN(newPrice)) {
+                packages[index].price = parseInt(newPrice);
+                saveData();
+                renderPackages();
+                renderAdminPackages();
+                alert('Narx muvaffaqiyatli o\'zgartirildi!');
+            }
+        }
+
+        function togglePopular(index) {
+            // Only one can be popular
+            packages.forEach((p, i) => p.popular = (i === index));
+            saveData();
+            renderPackages();
+            renderAdminPackages();
+        }
+
+        function resetPackagesToDefault() {
+            if (!confirm('Barcha narxlarni standart holatga qaytarishni xohlaysizmi?')) return;
+            
+            packages = [
+                { id: 1, amount: 100, price: 12000, popular: false },
+                { id: 2, amount: 310, price: 33000, popular: false },
+                { id: 3, amount: 520, price: 56000, popular: true },
+                { id: 4, amount: 1060, price: 109000, popular: false },
+                { id: 5, amount: 2180, price: 208000, popular: false }
+            ];
+            saveData();
+            renderPackages();
+            renderAdminPackages();
+        }
+
+        // Start top-up flow
+        function startTopup(packageId) {
+            const pkg = packages.find(p => p.id === packageId);
+            if (!pkg) return;
+
+            currentTopupPackage = pkg;
+
+            // Check if logged in
+            if (!currentUser) {
+                hideTopupModal();
+                showLoginModal();
+                // After login, user can retry but for demo we proceed
+                return;
+            }
+
+            // Fill modal
+            const infoContainer = document.getElementById('modal-package-info');
+            infoContainer.innerHTML = `
+                <div class="flex-shrink-0">
+                    <i class="fas fa-gem text-blue-400 text-4xl"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="font-black text-3xl">${pkg.amount} <span class="text-base font-semibold text-white/80">Almaz</span></div>
+                    <div class="font-mono text-yellow-400 text-xl font-bold">${pkg.price.toLocaleString('uz-UZ')} so'm</div>
+                </div>
+            `;
+
+            // Set default game if possible
+            const select = document.getElementById('modal-game-select');
+            select.value = 'Free Fire';
+
+            document.getElementById('modal-player-id').value = '';
+
+            document.getElementById('topup-modal').classList.remove('hidden');
+            document.getElementById('topup-modal').classList.add('flex');
+        }
+
+        function hideTopupModal() {
+            const modal = document.getElementById('topup-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        function confirmTopup() {
+            const playerId = document.getElementById('modal-player-id').value.trim();
+            const game = document.getElementById('modal-game-select').value;
+
+            if (!playerId) {
+                alert('Iltimos, o\'yinchi ID yoki telefon raqamini kiriting!');
+                return;
+            }
+
+            if (!currentTopupPackage || !currentUser) {
+                alert('Xatolik yuz berdi. Qaytadan urinib ko\'ring.');
+                hideTopupModal();
+                return;
+            }
+
+            // Create order
+            const newOrder = {
+                id: 'DN-' + Date.now().toString().slice(-8),
+                user: currentUser.username,
+                packageId: currentTopupPackage.id,
+                amount: currentTopupPackage.amount,
+                price: currentTopupPackage.price,
+                game: game,
+                playerId: playerId,
+                status: 'Kutilmoqda',
+                date: new Date().toISOString(),
+                timestamp: Date.now()
+            };
+
+            orders.unshift(newOrder);
+            saveData();
+
+            hideTopupModal();
+
+            // Update admin if open
+            if (!document.getElementById('admin-panel').classList.contains('hidden')) {
+                renderOrdersTable();
+            }
+
+            // NEW FLOW: Show Uzcard payment modal instead of direct success
+            setTimeout(() => {
+                showPaymentCardModal(newOrder);
+            }, 350);
+        }
+
+        function hideSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            
+            // Refresh packages in case
+            renderPackages();
+        }
+
+        // ==================== ADMIN PASSWORD ====================
+        function showAdminPasswordModal() {
+            const modal = document.getElementById('admin-password-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('admin-pass-input').value = '';
+            document.getElementById('admin-pass-input').focus();
+        }
+
+        function hideAdminPasswordModal() {
+            const modal = document.getElementById('admin-password-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        function verifyAdminPassword() {
+            const pass = document.getElementById('admin-pass-input').value.trim();
+            if (pass === 'admin123') {
+                hideAdminPasswordModal();
+                showAdminPanel();
+            } else {
+                alert('Noto\'g\'ri parol! (Demo: admin123)');
+            }
+        }
+
+        function changeAdminPassword() {
+            const newPass = document.getElementById('new-admin-pass').value.trim();
+            if (!newPass || newPass.length < 4) {
+                alert('Parol kamida 4 ta belgidan iborat bo\'lishi kerak!');
+                return;
+            }
+            
+            // Save new password to localStorage (for demo)
+            localStorage.setItem('danad_admin_password', newPass);
+            document.getElementById('new-admin-pass').value = '';
+            
+            alert('Parol muvaffaqiyatli o\'zgartirildi!\nYangi parol: ' + newPass + '\n\nKeyingi kirishda shu paroldan foydalaning.');
+        }
+
+        // Override verify to support custom password
+        const originalVerify = window.verifyAdminPassword;
+        window.verifyAdminPassword = function() {
+            const savedPass = localStorage.getItem('danad_admin_password') || 'admin123';
+            const pass = document.getElementById('admin-pass-input').value.trim();
+            
+            if (pass === savedPass) {
+                hideAdminPasswordModal();
+                showAdminPanel();
+            } else {
+                alert('Noto\'g\'ri parol!');
+            }
+        };
+
+        // ==================== PAYMENT CARD FLOW ====================
+        let pendingOrderForCard = null;
+
+        function showPaymentCardModal(order) {
+            pendingOrderForCard = order;
+            
+            document.getElementById('card-amount').innerHTML = `${order.price.toLocaleString('uz-UZ')} so'm`;
+            document.getElementById('card-order-id').innerHTML = order.id;
+            
+            const modal = document.getElementById('payment-card-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function hidePaymentCardModal() {
+            const modal = document.getElementById('payment-card-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        function confirmCardPayment() {
+            if (!pendingOrderForCard) return;
+            
+            hidePaymentCardModal();
+            
+            // Show Paynet receipt upload modal
+            setTimeout(() => {
+                showPaynetModal(pendingOrderForCard);
+            }, 300);
+        }
+
+        // ==================== RECEIPT / CHEK ====================
+        function showReceiptModal(order) {
+            document.getElementById('receipt-order-id').innerHTML = order.id;
+            document.getElementById('receipt-user').innerHTML = order.user;
+            document.getElementById('receipt-game').innerHTML = order.game;
+            document.getElementById('receipt-player-id').innerHTML = order.playerId;
+            document.getElementById('receipt-package').innerHTML = `${order.amount} Almaz`;
+            document.getElementById('receipt-amount').innerHTML = `${order.price.toLocaleString('uz-UZ')} so'm`;
+            
+            // Date
+            const date = new Date(order.timestamp || Date.now());
+            document.getElementById('receipt-date').innerHTML = date.toLocaleDateString('uz-UZ') + ' ' + date.toLocaleTimeString('uz-UZ', {hour:'2-digit', minute:'2-digit'});
+            
+            // Show Paynet receipt image if exists
+            const paynetSection = document.getElementById('receipt-paynet-section');
+            const paynetImg = document.getElementById('receipt-paynet-image');
+            const paynetInfo = document.getElementById('receipt-paynet-info');
+
+            if (order.paynetReceipt && order.paynetReceipt.imageBase64) {
+                paynetSection.classList.remove('hidden');
+                paynetImg.src = order.paynetReceipt.imageBase64;
+                let infoText = '';
+                if (order.paynetReceipt.receiptNumber && order.paynetReceipt.receiptNumber !== 'N/A') {
+                    infoText += `Chek raqami: <strong>${order.paynetReceipt.receiptNumber}</strong><br>`;
+                }
+                if (order.paynetReceipt.note) {
+                    infoText += `Izoh: ${order.paynetReceipt.note}`;
+                }
+                paynetInfo.innerHTML = infoText || 'Paynet cheki yuklangan';
+            } else {
+                paynetSection.classList.add('hidden');
+            }
+            
+            const modal = document.getElementById('receipt-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function hideReceiptModal() {
+            const modal = document.getElementById('receipt-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            
+            // Also hide old success modal if open
+            const success = document.getElementById('success-modal');
+            success.classList.remove('flex');
+            success.classList.add('hidden');
+            
+            renderPackages();
+        }
+
+        function showReceiptFromAdmin(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                showReceiptModal(order);
+            } else {
+                alert('Buyurtma topilmadi!');
+            }
+        }
+
+        // ==================== PAYNET RECEIPT FLOW ====================
+        let currentPaynetOrder = null;
+        let paynetImageBase64 = null;
+
+        function showPaynetModal(order) {
+            currentPaynetOrder = order;
+            paynetImageBase64 = null;
+
+            document.getElementById('paynet-order-id').innerHTML = order.id;
+            document.getElementById('paynet-amount').innerHTML = `${order.price.toLocaleString('uz-UZ')} so'm`;
+            
+            // Clear previous inputs
+            document.getElementById('paynet-receipt-number').value = '';
+            document.getElementById('paynet-note').value = '';
+            document.getElementById('paynet-image-preview').classList.add('hidden');
+            document.getElementById('paynet-receipt-image').value = '';
+
+            // Disable submit button initially
+            const submitBtn = document.getElementById('paynet-submit-btn');
+            if (submitBtn) submitBtn.disabled = true;
+
+            // Add listeners to enable button when receipt number or image is provided
+            const receiptInput = document.getElementById('paynet-receipt-number');
+            const fileInput = document.getElementById('paynet-receipt-image');
+
+            // Remove old listeners if any (simple way)
+            receiptInput.oninput = () => updatePaynetSubmitButton();
+            fileInput.onchange = () => {
+                previewPaynetImage(fileInput);
+                updatePaynetSubmitButton();
+            };
+
+            const modal = document.getElementById('paynet-receipt-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function updatePaynetSubmitButton() {
+            const submitBtn = document.getElementById('paynet-submit-btn');
+            
+            if (!submitBtn) return;
+
+            // Enable ONLY when image is uploaded from gallery
+            if (paynetImageBase64) {
+                submitBtn.disabled = false;
+            } else {
+                submitBtn.disabled = true;
+            }
+        }
+
+        function hidePaynetModal() {
+            const modal = document.getElementById('paynet-receipt-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            
+            // If user skips, still show final receipt
+            if (currentPaynetOrder) {
+                setTimeout(() => {
+                    showReceiptModal(currentPaynetOrder);
+                }, 200);
+            }
+        }
+
+        function previewPaynetImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    paynetImageBase64 = e.target.result;
+                    document.getElementById('paynet-preview-img').src = paynetImageBase64;
+                    document.getElementById('paynet-image-preview').classList.remove('hidden');
+                    updatePaynetSubmitButton();
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function removePaynetImagePreview() {
+            paynetImageBase64 = null;
+            document.getElementById('paynet-image-preview').classList.add('hidden');
+            document.getElementById('paynet-receipt-image').value = '';
+            updatePaynetSubmitButton();
+        }
+
+        function submitPaynetReceipt() {
+            if (!currentPaynetOrder) return;
+
+            const receiptNumber = document.getElementById('paynet-receipt-number').value.trim();
+            const note = document.getElementById('paynet-note').value.trim();
+
+            // Save Paynet data to order
+            currentPaynetOrder.paynetReceipt = {
+                receiptNumber: receiptNumber || 'N/A',
+                imageBase64: paynetImageBase64,
+                note: note || '',
+                uploadedAt: new Date().toISOString()
+            };
+
+            // Update in orders array
+            const orderIndex = orders.findIndex(o => o.id === currentPaynetOrder.id);
+            if (orderIndex !== -1) {
+                orders[orderIndex] = currentPaynetOrder;
+            }
+
+            saveData();
+
+            hidePaynetModal();
+
+            // Show final success + receipt
+            setTimeout(() => {
+                showReceiptModal(currentPaynetOrder);
+                showToast('Paynet cheki qabul qilindi! Rahmat.');
+            }, 300);
+        }
+
+        function downloadReceipt() {
+            const receipt = document.getElementById('receipt-content');
+            if (!receipt) return;
+
+            // Use html2canvas if available, else fallback to print
+            if (typeof html2canvas !== 'undefined') {
+                html2canvas(receipt, { 
+                    scale: 2,
+                    backgroundColor: '#ffffff'
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `danad-chek-${document.getElementById('receipt-order-id').innerHTML}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                });
+            } else {
+                // Fallback
+                window.print();
+            }
+        }
+
+        // Login functions
+
+        function showLoginModal() {
+            document.getElementById('login-modal').classList.remove('hidden');
+            document.getElementById('login-modal').classList.add('flex');
+        }
+
+        function hideLoginModal() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        function performLogin() {
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+
+            if (!username || !password) {
+                alert('Iltimos, barcha maydonlarni to\'ldiring!');
+                return;
+            }
+
+            // Demo login - accept any credentials for user
+            currentUser = {
+                username: username,
+                name: username.charAt(0).toUpperCase() + username.slice(1),
+                joined: new Date().toISOString()
+            };
+
+            saveData();
+            updateUserUI();
+            hideLoginModal();
+
+            // Show welcome toast
+            showToast(`Xush kelibsiz, ${currentUser.name}!`);
+        }
+
+        function showRegisterModal() {
+            document.getElementById('register-modal').classList.remove('hidden');
+            document.getElementById('register-modal').classList.add('flex');
+        }
+
+        function showAboutModal() {
+            document.getElementById('about-modal').classList.remove('hidden');
+            document.getElementById('about-modal').classList.add('flex');
+        }
+
+        function hideAboutModal() {
+            const modal = document.getElementById('about-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        function hideRegisterModal() {
+            const modal = document.getElementById('register-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        function performRegister() {
+            const name = document.getElementById('reg-name').value.trim();
+            const username = document.getElementById('reg-username').value.trim();
+            const password = document.getElementById('reg-password').value.trim();
+
+            if (!name || !username || !password) {
+                alert('Barcha maydonlarni to\'ldiring!');
+                return;
+            }
+
+            currentUser = {
+                username: username,
+                name: name,
+                joined: new Date().toISOString()
+            };
+
+            saveData();
+            updateUserUI();
+            hideRegisterModal();
+            showToast(`Ro'yxatdan o'tish muvaffaqiyatli! Xush kelibsiz, ${name}!`);
+        }
+
+        function updateUserUI() {
+            const authButtons = document.getElementById('auth-buttons');
+            const userMenu = document.getElementById('user-menu');
+            const userNameEl = document.getElementById('user-name');
+
+            if (currentUser) {
+                authButtons.style.display = 'none';
+                userMenu.style.display = 'flex';
+                userNameEl.textContent = currentUser.name || currentUser.username;
+            } else {
+                authButtons.style.display = 'flex';
+                userMenu.style.display = 'none';
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('danad_current_user');
+            updateUserUI();
+            showToast('Hisobdan chiqdingiz.');
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#11111a] border border-white/20 px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-x-3 z-[300]`;
+            toast.innerHTML = `
+                <div class="text-emerald-400"><i class="fas fa-check-circle"></i></div>
+                <div class="font-medium text-sm">${message}</div>
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.transition = 'all 0.3s ease';
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // Admin panel functions
+        function showAdminPanel() {
+            document.getElementById('admin-panel').classList.remove('hidden');
+            document.getElementById('admin-panel').classList.add('block');
+            
+            // Update stats (fake)
+            document.getElementById('stat-users').textContent = (12450 + Math.floor(Math.random()*300)).toLocaleString();
+            document.getElementById('stat-today').textContent = (289 + Math.floor(Math.random()*40)).toString();
+            document.getElementById('stat-revenue').textContent = (138.4 + (Math.random()*8)).toFixed(1) + 'M';
+            document.getElementById('stat-active').textContent = (12 + Math.floor(Math.random()*10)).toString();
+            
+            renderOrdersTable();
+            renderAdminPackages();
+        }
+
+        function hideAdminPanel() {
+            document.getElementById('admin-panel').classList.remove('block');
+            document.getElementById('admin-panel').classList.add('hidden');
+        }
+
+        function renderOrdersTable() {
+            const tbody = document.getElementById('orders-table-body');
+            tbody.innerHTML = '';
+
+            if (orders.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td colspan="7" class="py-8 text-center text-white/50">Hozircha buyurtmalar yo'q</td>`;
+                tbody.appendChild(row);
+                return;
+            }
+
+            orders.slice(0, 12).forEach(order => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-white/5';
+                
+                const statusClass = order.status === 'Kutilmoqda' ? 'status-pending' : 'status-completed';
+                const statusIcon = order.status === 'Kutilmoqda' ? 'fa-clock' : 'fa-check-circle';
+                
+                row.innerHTML = `
+                    <td class="py-3.5 pr-4 font-mono text-xs text-white/70">${order.id}</td>
+                    <td class="py-3.5 font-medium">${order.user}</td>
+                    <td class="py-3.5"><span class="font-bold">${order.amount}</span> <span class="text-xs text-white/60">Almaz</span></td>
+                    <td class="py-3.5 text-xs">${order.game}</td>
+                    <td class="py-3.5 font-mono text-xs text-white/70">${order.playerId}</td>
+                    <td class="py-3.5">
+                        <span class="inline-block px-3 py-px text-xs font-bold rounded-xl ${statusClass}">
+                            <i class="fas ${statusIcon} mr-1"></i> ${order.status}
+                        </span>
+                    </td>
+                    <td class="py-3.5 text-right">
+                        <div class="flex items-center justify-end gap-x-2">
+                            <button onclick="showReceiptFromAdmin('${order.id}')" 
+                                    class="text-xs px-3 py-1 bg-sky-600 hover:bg-sky-500 text-white rounded-xl transition-colors font-semibold flex items-center gap-x-1">
+                                <i class="fas fa-receipt"></i>
+                                <span>Chek</span>
+                            </button>
+                            
+                            ${order.status === 'Kutilmoqda' ? 
+                                `<button onclick="completeOrder('${order.id}')" class="text-xs px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl transition-colors font-semibold">Bajarildi</button>` : 
+                                `<span class="text-emerald-400 text-xs px-2"><i class="fas fa-check-double"></i></span>`
+                            }
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function completeOrder(orderId) {
+            const orderIndex = orders.findIndex(o => o.id === orderId);
+            if (orderIndex === -1) return;
+
+            orders[orderIndex].status = 'Bajarildi';
+            saveData();
+            renderOrdersTable();
+            
+            // Update stats
+            const activeEl = document.getElementById('stat-active');
+            if (activeEl) activeEl.textContent = Math.max(1, parseInt(activeEl.textContent) - 1);
+            
+            showToast('Buyurtma bajarilgan deb belgilandi!');
+        }
+
+        function refreshOrdersTable() {
+            renderOrdersTable();
+        }
+
+        // Game selection helper
+        function selectGame(gameName) {
+            // Scroll to topup and preselect game
+            document.getElementById('topup').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            setTimeout(() => {
+                // If user clicks a game card, we can show a hint or directly open a popular package
+                const popularPkg = packages.find(p => p.popular);
+                if (popularPkg) {
+                    currentTopupPackage = popularPkg;
+                    
+                    const infoContainer = document.getElementById('modal-package-info');
+                    infoContainer.innerHTML = `
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-gem text-blue-400 text-4xl"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-black text-3xl">${popularPkg.amount} <span class="text-base font-semibold text-white/80">Almaz</span></div>
+                            <div class="font-mono text-yellow-400 text-xl font-bold">${popularPkg.price.toLocaleString('uz-UZ')} so'm</div>
+                        </div>
+                    `;
+                    
+                    document.getElementById('modal-game-select').value = gameName;
+                    document.getElementById('modal-player-id').value = '';
+                    
+                    document.getElementById('topup-modal').classList.remove('hidden');
+                    document.getElementById('topup-modal').classList.add('flex');
+                }
+            }, 700);
+        }
+
+        function showAllPrices() {
+            document.getElementById('topup').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                showToast('Barcha narxlar yuqorida ko\'rsatilgan. Boshqa paketlar tez orada qo\'shiladi!');
+            }, 800);
+        }
+
+        function showAllGames() {
+            document.getElementById('games').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize everything
+        function initialize() {
+            initializeTailwind();
+            loadData();
+            
+            // Render initial packages
+            renderPackages();
+            
+            // If no orders, add some demo orders
+            if (orders.length === 0) {
+                orders = [
+                    {
+                        id: 'DN-78429103',
+                        user: 'player123',
+                        packageId: 3,
+                        amount: 520,
+                        price: 56000,
+                        game: 'Free Fire',
+                        playerId: '987654321',
+                        status: 'Bajarildi',
+                        date: new Date(Date.now() - 1000*60*35).toISOString(),
+                        timestamp: Date.now() - 1000*60*35
+                    },
+                    {
+                        id: 'DN-78428911',
+                        user: 'aziz_pro',
+                        packageId: 2,
+                        amount: 310,
+                        price: 33000,
+                        game: 'PUBG Mobile',
+                        playerId: '+998901112233',
+                        status: 'Kutilmoqda',
+                        date: new Date(Date.now() - 1000*60*12).toISOString(),
+                        timestamp: Date.now() - 1000*60*12
+                    }
+                ];
+                saveData();
+            }
+
+            // Set initial active nav link behavior
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Keyboard support for modals
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const modals = document.querySelectorAll('.fixed.inset-0.flex');
+                    if (modals.length > 0) {
+                        modals[modals.length - 1].classList.add('hidden');
+                        modals[modals.length - 1].classList.remove('flex');
+                    }
+                }
+            });
+
+            // Show welcome if first visit
+            if (!localStorage.getItem('danad_welcome_shown')) {
+                setTimeout(() => {
+                    // Optional: showToast('DANAD SERVICE ga xush kelibsiz! 🎮');
+                    localStorage.setItem('danad_welcome_shown', 'true');
+                }, 2200);
+            }
+
+            // Make sure user UI is correct
+            updateUserUI();
+            
+            // Demo tip in console
+            console.log('%c[DANAD SERVICE] Demo website initialized. Admin login: admin / admin123', 'color:#64748b');
+        }
+
+        // Boot app
+        window.onload = initialize;
+    </script>
+</body>
+</html>
